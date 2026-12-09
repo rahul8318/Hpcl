@@ -1,0 +1,13 @@
+{
+  "name": "hpcl-workforce-intelligence",
+  "version": "1.0.0",
+  "description": "HPCL Workforce Skill Intelligence & Strategic Planning System (Problems 1 + 4)",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c blue,magenta \"npm --prefix server start\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build",
+    "start:server": "npm --prefix server start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
