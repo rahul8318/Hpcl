@@ -91,12 +91,11 @@ export function ScenarioBuilderModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-[1px]">
       <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
-        <div className="bg-[#0B1F3A] text-white px-6 py-4 flex items-center justify-between">
+        <div className="bg-[#11231D] text-white px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <Building2 className="w-5 h-5 text-red-400" />
+            <Building2 className="w-5 h-5 text-amber-400" />
             <div>
-              <h2 className="text-base font-bold">Submit Business Unit Expansion Plan</h2>
-              <p className="text-xs text-slate-300">Connect business strategy directly to HR workforce forecasting</p>
+              <h2 className="text-base font-bold">New Business Unit Expansion Plan</h2>
             </div>
           </div>
           <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">
@@ -286,7 +285,7 @@ export function ScenarioBuilderModal({
             <button
               type="submit"
               disabled={submitting}
-              className="px-4 py-2 text-xs font-semibold text-white bg-[#D71920] hover:bg-[#b8141a] rounded-lg disabled:opacity-60"
+              className="px-4 py-2 text-xs font-semibold text-white bg-[#C2410C] hover:bg-[#9A3412] rounded-lg disabled:opacity-60 cursor-pointer"
             >
               {submitting ? 'Simulating...' : 'Run Workforce Forecast'}
             </button>

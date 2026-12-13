@@ -47,7 +47,7 @@ export function WorkforceIntelligenceView({
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Search officer by name, HPCL ID, role, plant location, or skill..."
-              className="w-full pl-9 pr-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B1F3A]"
+              className="w-full pl-9 pr-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-800/30"
             />
           </div>
 
@@ -82,11 +82,8 @@ export function WorkforceIntelligenceView({
             </select>
           </div>
         </div>
-        <div className="mt-2.5 text-[11px] text-slate-500 flex items-center justify-between">
-          <span>
-            Showing <strong className="text-slate-800">{filtered.length}</strong> of {employees.length} fused workforce intelligence profiles
-          </span>
-          <span>Sources fused: Recruitment · Deployment · Learning · Performance · Career · Services</span>
+        <div className="mt-2.5 text-[11px] text-slate-500">
+          Showing <strong className="text-slate-800">{filtered.length}</strong> of {employees.length} officers
         </div>
       </div>
 
@@ -96,20 +93,20 @@ export function WorkforceIntelligenceView({
           <div
             key={emp.id}
             onClick={() => onSelectEmployee(emp)}
-            className="bg-white rounded-xl border border-slate-200 p-4 hover:border-[#0B1F3A] hover:shadow-md transition cursor-pointer flex flex-col justify-between"
+            className="bg-white rounded-xl border border-stone-200 p-4 hover:border-emerald-700 hover:shadow-md transition cursor-pointer flex flex-col justify-between"
           >
             <div>
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-700">
+                    <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-stone-100 text-zinc-700">
                       {emp.id}
                     </span>
-                    <h4 className="text-sm font-bold text-slate-900">{emp.name}</h4>
+                    <h4 className="text-sm font-bold text-zinc-900">{emp.name}</h4>
                   </div>
-                  <p className="text-xs text-slate-600 mt-1">{emp.deployment.role}</p>
+                  <p className="text-xs text-zinc-600 mt-1">{emp.deployment.role}</p>
                 </div>
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-[#0B1F3A] border border-blue-200 shrink-0">
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 shrink-0">
                   {emp.deployment.currentBU}
                 </span>
               </div>
@@ -133,15 +130,15 @@ export function WorkforceIntelligenceView({
                     className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 border border-slate-200"
                   >
                     <span>{skill.skillName || skill.skillId}</span>
-                    <span className="font-mono font-bold text-[#0B1F3A]">L{skill.proficiency}</span>
+                    <span className="font-mono font-bold text-emerald-900">L{skill.proficiency}</span>
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-              <span className="text-slate-500">Mobility: {emp.careerMovement.mobilityPreference}</span>
-              <span className="font-semibold text-[#D71920] flex items-center gap-1">
+            <div className="mt-3 pt-2.5 border-t border-stone-100 flex items-center justify-between text-[11px]">
+              <span className="text-zinc-500">Mobility: {emp.careerMovement.mobilityPreference}</span>
+              <span className="font-semibold text-[#C2410C] flex items-center gap-1">
                 <Eye className="w-3.5 h-3.5" /> Inspect 6-Source Graph
               </span>
             </div>

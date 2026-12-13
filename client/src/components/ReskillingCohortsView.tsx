@@ -14,11 +14,8 @@ export function ReskillingCohortsView({ simulation, onEnrollCohort }: Reskilling
       <div className="bg-white rounded-xl border border-slate-200 p-5">
         <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
           <Sparkles className="w-4 h-4 text-amber-600" />
-          Targeted Reskilling & Learning Cohorts for {scenario.title}
+          Reskilling Cohorts &mdash; {scenario.title}
         </h3>
-        <p className="text-xs text-slate-600 mt-1">
-          Instead of generic training catalogs, HPCL L&amp;D launches cohorts tied directly to verified business-unit skill gaps.
-        </p>
       </div>
 
       {trainingCohorts.length === 0 ? (
@@ -86,10 +83,10 @@ export function ReskillingCohortsView({ simulation, onEnrollCohort }: Reskilling
                   <button
                     disabled={allEnrolled}
                     onClick={() => onEnrollCohort(cohort.candidates.map(c => c.employeeId))}
-                    className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg transition ${
+                    className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg transition cursor-pointer ${
                       allEnrolled
                         ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 cursor-default'
-                        : 'bg-[#0B1F3A] text-white hover:bg-[#15315B]'
+                        : 'bg-emerald-900 text-white hover:bg-emerald-950'
                     }`}
                   >
                     <BookOpenCheck className="w-3.5 h-3.5" />

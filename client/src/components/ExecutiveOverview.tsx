@@ -43,7 +43,7 @@ export function ExecutiveOverview({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#0B1F3A] text-white">
+              <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#11231D] text-emerald-200">
                 {scenario.businessUnit}
               </span>
               <span className="text-xs font-medium text-slate-600">
@@ -61,7 +61,7 @@ export function ExecutiveOverview({
             <div className="min-w-[190px]">
               <div className="flex justify-between text-xs font-medium text-slate-700 mb-1">
                 <span>Internal Mobility Cap</span>
-                <span className="font-mono font-bold text-[#0B1F3A]">{Math.round(internalTransferRatio * 100)}%</span>
+                <span className="font-mono font-bold text-emerald-900">{Math.round(internalTransferRatio * 100)}%</span>
               </div>
               <input
                 type="range"
@@ -70,18 +70,14 @@ export function ExecutiveOverview({
                 step={0.05}
                 value={internalTransferRatio}
                 onChange={e => onChangeRatio(Number(e.target.value))}
-                className="w-full accent-[#0B1F3A] cursor-pointer"
+                className="w-full accent-emerald-800 cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-slate-400">
-                <span>30% Hire-Heavy</span>
-                <span>100% Internal-First</span>
-              </div>
             </div>
 
             <div className="min-w-[190px]">
               <div className="flex justify-between text-xs font-medium text-slate-700 mb-1">
                 <span>Max Reskill Horizon</span>
-                <span className="font-mono font-bold text-[#D71920]">{maxReskillWeeks} wks</span>
+                <span className="font-mono font-bold text-[#C2410C]">{maxReskillWeeks} wks</span>
               </div>
               <input
                 type="range"
@@ -90,12 +86,8 @@ export function ExecutiveOverview({
                 step={2}
                 value={maxReskillWeeks}
                 onChange={e => onChangeMaxWeeks(Number(e.target.value))}
-                className="w-full accent-[#D71920] cursor-pointer"
+                className="w-full accent-[#C2410C] cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-slate-400">
-                <span>4 wks Fast</span>
-                <span>20 wks Deep</span>
-              </div>
             </div>
           </div>
         </div>
@@ -139,15 +131,15 @@ export function ExecutiveOverview({
           <p className="text-[11px] text-rose-700/80 mt-1">Net gap after internal matching</p>
         </div>
 
-        <div className="bg-[#0B1F3A] text-white rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs font-medium text-blue-200">
+        <div className="bg-[#11231D] text-white rounded-xl p-4 border border-emerald-900/40">
+          <div className="flex items-center justify-between text-xs font-medium text-emerald-200">
             <span>Make vs. Buy Savings</span>
             <IndianRupee className="w-4 h-4 text-emerald-400" />
           </div>
           <div className="text-2xl font-bold text-white mt-1.5 font-mono">
             ₹{summary.estimatedSavingsLakhs}L
           </div>
-          <p className="text-[11px] text-blue-200 mt-1 flex items-center gap-1">
+          <p className="text-[11px] text-emerald-200/90 mt-1 flex items-center gap-1">
             <Clock className="w-3 h-3" /> Saves ~{summary.avgLeadTimeSavedWeeks} wks ramp time
           </p>
         </div>
@@ -160,12 +152,9 @@ export function ExecutiveOverview({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
             <div>
               <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-[#D71920]" />
-                Multi-Quarter Demand vs. Supply Early Warning
+                <TrendingUp className="w-4 h-4 text-[#C2410C]" />
+                Multi-Quarter Demand vs. Supply ({scenario.horizonMonths} Months)
               </h3>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Phased rollout readiness across {scenario.horizonMonths} months (prevents reactive last-minute hiring)
-              </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
               <span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-xs bg-emerald-500 inline-block" /> Ready</span>
@@ -206,13 +195,10 @@ export function ExecutiveOverview({
             })}
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <span className="text-slate-600">
-              Internal coverage meets <strong className="text-slate-900">{summary.internalCoveragePct}%</strong> of total expansion headcount.
-            </span>
+          <div className="mt-4 flex justify-end text-xs">
             <button
               onClick={() => onNavigateTab('matcher')}
-              className="inline-flex items-center gap-1.5 font-semibold text-[#D71920] hover:text-[#b8141a]"
+              className="inline-flex items-center gap-1.5 font-semibold text-emerald-800 hover:text-[#C2410C] cursor-pointer"
             >
               Inspect Role-Level Talent Matches <ArrowRight className="w-3.5 h-3.5" />
             </button>
@@ -260,7 +246,7 @@ export function ExecutiveOverview({
 
           <div className="bg-white rounded-xl border border-slate-200 p-5">
             <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2 mb-3">
-              <Layers className="w-4 h-4 text-[#0B1F3A]" />
+              <Layers className="w-4 h-4 text-emerald-800" />
               Internal Talent Supply by Source BU
             </h3>
             {buSourceDistribution.length === 0 ? (
@@ -275,7 +261,7 @@ export function ExecutiveOverview({
                     </div>
                     <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#0B1F3A] rounded-full"
+                        className="h-full bg-emerald-800 rounded-full"
                         style={{ width: `${Math.round((item.count / totalInternalSources) * 100)}%` }}
                       />
                     </div>
@@ -291,10 +277,7 @@ export function ExecutiveOverview({
       <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold text-slate-900">Strategic Skill Gap Matrix (Current vs. Future Demand)</h3>
-            <p className="text-xs text-slate-500">
-              Combines Problem 1 skill inventory with Problem 4 business expansion demand
-            </p>
+            <h3 className="text-sm font-bold text-slate-900">Strategic Skill Gap Matrix</h3>
           </div>
           <button
             onClick={() => onNavigateTab('cohorts')}

@@ -4,6 +4,7 @@ import {
   BookOpenCheck,
   Database,
   Flame,
+  Home,
   PlusCircle,
   UserCheck,
   Users
@@ -18,6 +19,7 @@ import {
   toggleShortlist
 } from './api';
 import type { BusinessUnit, Employee, Scenario, SimulationResult, SkillCatalogItem } from './types';
+import { LandingPage } from './components/LandingPage';
 import { ExecutiveOverview } from './components/ExecutiveOverview';
 import { TalentMatcherView } from './components/TalentMatcherView';
 import { WorkforceIntelligenceView } from './components/WorkforceIntelligenceView';
@@ -25,10 +27,10 @@ import { ReskillingCohortsView } from './components/ReskillingCohortsView';
 import { EmployeeDrawer } from './components/EmployeeDrawer';
 import { ScenarioBuilderModal } from './components/ScenarioBuilderModal';
 
-type TabKey = 'overview' | 'matcher' | 'workforce' | 'cohorts';
+type TabKey = 'landing' | 'overview' | 'matcher' | 'workforce' | 'cohorts';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<TabKey>('overview');
+  const [activeTab, setActiveTab] = useState<TabKey>('landing');
   const [businessUnits, setBusinessUnits] = useState<BusinessUnit[]>([]);
   const [skillsCatalog, setSkillsCatalog] = useState<SkillCatalogItem[]>([]);
   const [employees, setEmployees] = useState<Employee[]>([]);
@@ -112,33 +114,44 @@ export default function App() {
     if (found) setInspectedEmployee(found);
   };
 
+  const handleSelectScenarioFromLanding = (scenarioId: string) => {
+    setSelectedScenarioId(scenarioId);
+    setActiveTab('overview');
+  };
+
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
-      {/* Top Enterprise Header */}
-      <header className="bg-[#0B1F3A] text-white border-b border-white/10 sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#D71920] flex items-center justify-center shadow-sm shrink-0">
-              <Flame className="w-5 h-5 text-white" />
+    <div className="min-h-screen bg-[#F7F6F2] flex flex-col">
+      {/* Crisp Frosted Header */}
+      <header className="bg-white/90 backdrop-blur-md border-b border-stone-200 sticky top-0 z-30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => setActiveTab('landing')}
+            className="flex items-center gap-3 text-left group cursor-pointer"
+          >
+            <div className="w-9 h-9 rounded-xl bg-emerald-900 flex items-center justify-center shadow-xs shrink-0 group-hover:bg-emerald-800 transition">
+              <Flame className="w-5 h-5 text-amber-300" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-base font-bold tracking-tight">HPCL Workforce Intelligence &amp; Strategic Planning</h1>
-                <span className="hidden sm:inline-block text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-white/15 text-blue-100">
-                  Problems 1 + 4 Prototype
+                <h1 className="font-display text-base font-extrabold tracking-tight text-zinc-900 group-hover:text-emerald-800 transition">
+                  HPCL TalentGrid
+                </h1>
+                <span className="hidden sm:inline-block text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                  Workforce Intelligence
                 </span>
               </div>
-              <p className="text-xs text-slate-300">
-                Connecting 6 HR Data Silos to Business Expansion Demand Across Refineries, LPG, Retail, SOD &amp; Emerging Energy
-              </p>
             </div>
-          </div>
+          </button>
 
           <div className="flex flex-wrap items-center gap-2.5">
             <select
               value={selectedScenarioId}
-              onChange={e => setSelectedScenarioId(e.target.value)}
-              className="px-3 py-1.5 text-xs font-medium bg-[#15315B] text-white border border-white/20 rounded-lg focus:outline-none max-w-[300px]"
+              onChange={e => {
+                setSelectedScenarioId(e.target.value);
+                if (activeTab === 'landing') setActiveTab('overview');
+              }}
+              className="px-3 py-1.5 text-xs font-medium bg-[#FAF9F6] text-zinc-800 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-700/30 max-w-[300px]"
               aria-label="Select Strategic Scenario"
             >
               {scenarios.map(s => (
@@ -150,16 +163,17 @@ export default function App() {
 
             <button
               onClick={() => setIsBuilderOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-[#D71920] hover:bg-[#b8141a] text-white rounded-lg transition shrink-0"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold bg-[#C2410C] hover:bg-[#9A3412] text-white rounded-lg transition shrink-0 cursor-pointer shadow-xs"
             >
               <PlusCircle className="w-3.5 h-3.5" /> New BU Requirement
             </button>
           </div>
         </div>
 
-        {/* Navigation Tabs */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex overflow-x-auto gap-1 border-t border-white/10">
+        {/* Pill Navigation */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex overflow-x-auto gap-1.5 border-t border-stone-100">
           {[
+            { id: 'landing', label: 'Home', icon: Home },
             { id: 'overview', label: 'Strategic Planning Overview', icon: BarChart3 },
             { id: 'matcher', label: 'Internal Talent Matcher', icon: UserCheck },
             { id: 'workforce', label: 'Workforce Skill Graph (6 Sources)', icon: Database },
@@ -171,10 +185,10 @@ export default function App() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as TabKey)}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold border-b-2 transition whitespace-nowrap ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? 'border-[#D71920] text-white bg-white/5'
-                    : 'border-transparent text-slate-300 hover:text-white hover:bg-white/5'
+                    ? 'bg-emerald-900 text-white shadow-xs'
+                    : 'text-zinc-600 hover:text-zinc-900 hover:bg-stone-100'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -194,11 +208,24 @@ export default function App() {
         )}
 
         {loading && !simulation ? (
-          <div className="bg-white rounded-xl border border-slate-200 p-12 text-center text-sm text-slate-500">
+          <div className="bg-white rounded-2xl border border-stone-200 p-12 text-center text-sm text-zinc-500">
             Initializing HPCL Workforce Skill Graph &amp; Strategic Demand Engine...
           </div>
         ) : (
           <>
+            {activeTab === 'landing' && (
+              <LandingPage
+                scenarios={scenarios}
+                businessUnits={businessUnits}
+                employeesCount={employees.length}
+                skillsCount={skillsCatalog.length}
+                simulation={simulation}
+                onSelectScenarioAndOpen={handleSelectScenarioFromLanding}
+                onNavigateTab={tab => setActiveTab(tab)}
+                onOpenBuilder={() => setIsBuilderOpen(true)}
+              />
+            )}
+
             {activeTab === 'overview' && simulation && (
               <ExecutiveOverview
                 simulation={simulation}
@@ -206,7 +233,7 @@ export default function App() {
                 maxReskillWeeks={maxReskillWeeks}
                 onChangeRatio={setInternalTransferRatio}
                 onChangeMaxWeeks={setMaxReskillWeeks}
-                onNavigateTab={setActiveTab}
+                onNavigateTab={tab => setActiveTab(tab)}
               />
             )}
 
@@ -238,14 +265,14 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white py-3 px-4 sm:px-6 text-[11px] text-slate-500">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-          <span className="flex items-center gap-1.5">
-            <Users className="w-3.5 h-3.5 text-[#0B1F3A]" />
-            HPCL Unified Workforce Skill Intelligence &amp; Strategic Demand Forecasting Prototype
+      <footer className="border-t border-stone-200 bg-white py-3 px-4 sm:px-6 text-[11px] text-zinc-500">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+          <span className="flex items-center gap-1.5 font-medium text-zinc-700">
+            <Users className="w-3.5 h-3.5 text-emerald-800" />
+            HPCL TalentGrid
           </span>
-          <span>
-            Representative Officer Skill Graph ({employees.length} deep profiles across 5 BUs · 18 skill nodes)
+          <span className="font-mono">
+            {employees.length} officers &bull; {businessUnits.length} BUs &bull; {skillsCatalog.length} skills
           </span>
         </div>
       </footer>

@@ -48,7 +48,7 @@ export function TalentMatcherView({
                 {candidate.readinessTier} · {candidate.matchScore}%
               </span>
               {candidate.isShortlisted && (
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#0B1F3A] text-white">
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-900 text-white">
                   HR Shortlisted
                 </span>
               )}
@@ -84,10 +84,10 @@ export function TalentMatcherView({
                   candidate.isShortlisted ? 'remove' : 'add'
                 )
               }
-              className={`inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg transition ${
+              className={`inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer ${
                 candidate.isShortlisted
                   ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-                  : 'bg-[#0B1F3A] text-white hover:bg-[#15315B]'
+                  : 'bg-emerald-900 text-white hover:bg-emerald-950'
               }`}
             >
               {candidate.isShortlisted ? (
@@ -139,11 +139,8 @@ export function TalentMatcherView({
       <div className="lg:col-span-4 space-y-3">
         <div className="bg-white rounded-xl border border-slate-200 p-4">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Target Expansion Roles ({simulation.rolePlans.length})
+            Target Roles ({simulation.rolePlans.length})
           </h3>
-          <p className="text-xs text-slate-500 mt-1">
-            Select a role to inspect ranked internal matches, adjacent skill inferences & external gap.
-          </p>
         </div>
 
         {simulation.rolePlans.map(role => {
@@ -152,10 +149,10 @@ export function TalentMatcherView({
             <button
               key={role.roleId}
               onClick={() => setSelectedRoleId(role.roleId)}
-              className={`w-full text-left rounded-xl border p-4 transition ${
+              className={`w-full text-left rounded-xl border p-4 transition cursor-pointer ${
                 isSelected
-                  ? 'border-[#0B1F3A] bg-[#0B1F3A] text-white shadow-md'
-                  : 'border-slate-200 bg-white hover:border-slate-300'
+                  ? 'border-emerald-900 bg-[#11231D] text-white shadow-md'
+                  : 'border-stone-200 bg-white hover:border-emerald-300'
               }`}
             >
               <div className="flex items-start justify-between gap-2">
@@ -203,7 +200,7 @@ export function TalentMatcherView({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <UserCheck className="w-4 h-4 text-[#D71920]" />
+                <UserCheck className="w-4 h-4 text-[#C2410C]" />
                 {activeRole.title}
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">

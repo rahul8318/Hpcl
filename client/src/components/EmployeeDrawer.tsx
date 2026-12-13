@@ -38,11 +38,11 @@ export function EmployeeDrawer({ employee, skillsCatalog, onClose }: EmployeeDra
     <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/40 backdrop-blur-[1px]">
       <div className="w-full max-w-2xl bg-white h-full shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="bg-[#0B1F3A] text-white px-6 py-5 flex items-start justify-between">
+        <div className="bg-[#11231D] text-white px-6 py-5 flex items-start justify-between">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="font-mono text-xs px-2 py-0.5 rounded bg-white/15 text-blue-100">{employee.id}</span>
-              <span className="text-xs px-2 py-0.5 rounded bg-[#D71920] font-medium">{employee.grade}</span>
+              <span className="font-mono text-xs px-2 py-0.5 rounded bg-white/15 text-emerald-100">{employee.id}</span>
+              <span className="text-xs px-2 py-0.5 rounded bg-[#C2410C] font-medium">{employee.grade}</span>
               {employee.enrolledInUpskilling && (
                 <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
                   Enrolled in Reskilling
@@ -91,9 +91,9 @@ export function EmployeeDrawer({ employee, skillsCatalog, onClose }: EmployeeDra
                       </span>
                     </div>
                   </div>
-                  <div className="mt-2 h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
+                  <div className="mt-2 h-1.5 w-full bg-stone-200 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[#0B1F3A] rounded-full"
+                      className="h-full bg-emerald-800 rounded-full"
                       style={{ width: `${(skill.proficiency / 5) * 100}%` }}
                     />
                   </div>
@@ -105,12 +105,9 @@ export function EmployeeDrawer({ employee, skillsCatalog, onClose }: EmployeeDra
           {/* Skill Graph Adjacency Inferences */}
           {adjacentInferences.length > 0 && (
             <section className="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-800 mb-2">
-                Inferred Transferable Capabilities (Skill Adjacency Graph)
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-800 mb-2.5">
+                Inferred Transferable Capabilities
               </h3>
-              <p className="text-xs text-amber-900/80 mb-3">
-                Even without direct job titles, HPCL&apos;s skill graph predicts rapid reskilling readiness for:
-              </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {adjacentInferences.slice(0, 4).map((adj, idx) => (
                   <div key={idx} className="bg-white p-2.5 rounded-lg border border-amber-200/80">
